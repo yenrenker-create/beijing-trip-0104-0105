@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>베이징 출장 1/4~1/5</title><style>*{box-sizing:border-box}body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#eef1f1;color:#1d2b2b}.w{max-width:720px;margin:auto;padding:16px}h1{margin:8px 0 2px}.sub{color:#5a6b6b;font-size:14px}
+.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}.nav,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nav button,.tabs button{padding:8px 14px;border:1px solid #ccd;border-radius:20px;background:#fff;font-size:15px}.tabs button{flex:1}.on{background:#1f6f60!important;color:#fff!important}
+.pan{display:none}.pan.on{display:block}.row{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.t{width:64px;border:0;font-weight:700;color:#1f6f60;font-size:15px;background:transparent;padding:0}.main{flex:1;min-width:0}
+.ti{width:100%;border:0;font-weight:700;font-size:16px;padding:0;background:transparent;color:#1d2b2b}
+.memo{width:100%;border:0;color:#667;font-size:13px;resize:none;background:transparent;margin-top:2px;padding:0;font-family:inherit}
+.dest{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.badge{width:22px;height:22px;border-radius:50%;background:#7aa0d4;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.di{flex:1;min-width:120px;border:0;border-bottom:1px dashed #ccd;font-size:14px;padding:3px 0;background:transparent}
+.bt{padding:6px 10px;border-radius:6px;border:1px solid #1f6f60;background:#fff;color:#1f6f60;font-size:13px;text-decoration:none;cursor:pointer}.bt.f{background:#1f6f60;color:#fff}
+.add{width:100%;padding:10px;border:1px dashed #1f6f60;background:#fff;color:#1f6f60;border-radius:8px;margin-top:10px;font-size:14px}.x{border:0;background:none;color:#bbb;font-size:18px}
+.cn{font-size:20px;border:1px dashed #aaa;padding:10px;border-radius:8px;margin:8px 0}iframe{width:100%;height:380px;border:0;border-radius:8px;margin-top:8px}</style></head><body><div class="w"><h1>베이징 출장 1월 4일~5일</h1><div class="sub">시각은 현지 기준 · 베이징은 서울보다 1시간 늦습니다 · 입력한 내용은 이 기기 브라우저에 저장됩니다</div>
+<div class="card"><b>가는 편</b> 1/4(월) KE2051 · 09:05 김포 → 10:25 서우두 2터미널<br><b>오는 편</b> 1/5(화) KE2052 · 11:45 서우두 2터미널 → 14:45 김포<br><b>숙박</b> 누오호텔 베이징 · 1/4~5, 1박</div>
+<div class="nav"><button class="on" onclick="m(0)">일정</button><button onclick="m(1)">지도</button></div>
+<div class="pan on" id="p0"><div class="tabs"><button class="on" onclick="s(0)">1/4 월</button><button onclick="s(1)">1/5 화</button></div>
+<div class="card"><div id="rows"></div><button class="add" onclick="add()">+ 일정 추가</button></div></div>
+<div class="pan" id="p1"><div class="card"><iframe src="https://www.google.com/maps/d/embed?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F" style="height:520px"></iframe><a class="bt f" target="_blank" style="display:inline-block;margin-top:8px" href="https://www.google.com/maps/d/viewer?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F">구글 지도에서 크게 보기</a></div></div></div>
+<script>
+var HC="北京诺金酒店 朝阳区将台路甲2号",HOTEL="누오호텔 베이징 (차오양구 장타이루 갑2호) / 北京诺金酒店 朝阳区将台路甲2号",AP="서우두 국제공항 2터미널 / 北京首都国际机场 T2",FW="등봉국제문화전파유한회사 (차오양구 량마차오루 21호, 펑화위안 자동차극장 내 9호 1층) / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层";
+var D=[[["07:05","김포공항 국제선 도착","탑승수속 마감 08:05",""],["09:05","KE2051 김포 출발","비행 약 2시간 20분 · 비자 붙은 여권 지참",""],["10:25","서우두 공항 2터미널 도착","호텔까지 차로 약 30~50분",AP],["12:00","호텔 체크인","",HOTEL],["12:30","점심 식사","",""],["15:30","등봉국제문화전파유한회사 미팅","오경 미팅\n통역: 허정호",FW],["18:00","저녁 식사","",FW]],
+[["08:30","호텔 체크아웃·공항 출발","호텔→서우두 공항: 차로 약 20~35분 (약 14~18km)\n호텔 공식 안내 20분, 예약 사이트 안내 35분",AP],["11:45","KE2052 서우두 2터미널 출발","",""],["14:45","김포공항 도착","",""]]];
+var K="trip2_v2",cur=0;try{var S=JSON.parse(localStorage.getItem(K));if(S)D=S}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function g(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function render(){var h="";D[cur].forEach(function(r,i){h+='<div class="row"><input class="t" value="'+esc(r[0])+'" placeholder="시간" oninput="u('+i+',0,this.value)"><div class="main"><input class="ti" value="'+esc(r[1])+'" placeholder="일정 제목" oninput="u('+i+',1,this.value)"><textarea class="memo" rows="2" placeholder="메모" oninput="u('+i+',2,this.value)">'+esc(r[2])+'</textarea><div class="dest" id="dv'+i+'" style="'+(/김포|KE20/.test(r[1])?'display:none':'')+'"><span class="badge" id="bg'+i+'"></span><input class="di" value="'+esc(r[3])+'" placeholder="도착지 입력" oninput="u('+i+',3,this.value)"><a id="mb'+i+'" class="bt f" target="_blank" title="지도" style="'+(r[3]?'':'display:none')+'" onclick="this.href=g(D[cur]['+i+'][3])">지도</a></div></div><button class="x" onclick="del('+i+')">×</button></div>'});
+document.getElementById("rows").innerHTML=h;renum()}
+function renum(){var n=0;D[cur].forEach(function(r,i){var b=document.getElementById("bg"+i);if(!b)return;if(/김포|KE20/.test(r[1]))b.textContent="";else b.textContent=++n})}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function u(i,j,v){D[cur][i][j]=v;save();if(j==1){var dv=document.getElementById("dv"+i);if(dv)dv.style.display=/김포|KE20/.test(v)?"none":"";renum()}if(j==3){var b=document.getElementById("mb"+i);if(b)b.style.display=v?"":"none"}}function del(i){D[cur].splice(i,1);save();render()}
+function add(){D[cur].push(["","","",""]);save();render()}
+function s(i){cur=i;document.querySelectorAll(".tabs").forEach(function(c){c.querySelectorAll("button").forEach(function(e,j){e.classList.toggle("on",i==j)})});render()}
+function m(i){document.querySelectorAll(".pan").forEach(function(e,j){e.classList.toggle("on",i==j)});document.querySelectorAll(".nav button").forEach(function(e,j){e.classList.toggle("on",i==j)})}
+render();
+</script></body></html>
