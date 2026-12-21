@@ -20,7 +20,7 @@
 <div class="card"><div id="rows"></div><button class="add" onclick="add()">+ 일정 추가</button><div class="sub" style="margin-top:8px;font-size:12px">차량 이동 시간은 구글 지도 조회 기준이며 실시간 교통 상황에 따라 달라질 수 있습니다</div></div></div>
 <div class="pan" id="p1"><div class="card"><iframe src="https://www.google.com/maps/d/embed?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F" style="height:400px"></iframe><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="sub">지도 번호와 일치하는 장소 목록입니다</span><a class="bt f" target="_blank" href="https://www.google.com/maps/d/viewer?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F">구글 지도에서 크게 보기</a></div><div class="mlist" id="maplist"></div></div></div></div>
 <script>
-var HC="北京诺金酒店 朝阳区将台路甲2号",HOTEL="누오호텔 베이징 (차오양구 장타이루 갑2호) / 北京诺金酒店 朝阳区将台路甲2号",AP="서우두 국제공항 2터미널 / 北京首都国际机场 T2",FW="등봉국제문화전파유한회사 (차오양구 량마차오루 21호, 펑화위안 자동차극장 내 9호 1층) / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层";
+var HC="北京诺金酒店 朝阳区将台路甲2号",HOTEL="누오호텔 베이징 / 北京诺金酒店 朝阳区将台路甲2号",AP="서우두 국제공항 2터미널 / 北京首都国际机场 T2",FW="등봉국제문화전파유한회사 / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层";
 var PINS=[
   {n:1,name:"베이징공항",addr:"서우두 국제공항 2터미널 / 北京首都国际机场 T2",q:"40.079937,116.5945285"},
   {n:2,name:"NUO 호텔 베이징",addr:"누오호텔 베이징 / 北京诺金酒店 朝阳区将台路甲2号",q:"39.9765704,116.4808695"},
@@ -31,9 +31,9 @@ var LEGS={
   "HOTEL>FW":{min:"11분",km:"3.9km",label:"호텔 → 등봉국제영화사",o:"39.9765704,116.4808695",d:"39.95845,116.48025"},
   "HOTEL>AP":{min:"19분",km:"17.2km",label:"호텔 → 공항",o:"39.9765704,116.4808695",d:"40.079937,116.5945285"}
 };
-var D=[[["07:05","김포공항 국제선 도착","탑승수속 마감 08:05",""],["09:05","KE2051 김포 출발","비행 약 2시간 20분 · 비자 붙은 여권 지참",""],["10:25","서우두 공항 2터미널 도착","호텔까지 차로 약 30~50분",AP],["12:00","호텔 체크인","",HOTEL],["12:30","점심 식사","",""],["15:30","등봉국제문화전파유한회사 미팅","오경 미팅\n통역: 허정호",FW],["18:00","저녁 식사","",FW]],
-[["08:30","호텔 체크아웃·공항 출발","호텔→서우두 공항: 차로 약 20~35분 (약 14~18km)\n호텔 공식 안내 20분, 예약 사이트 안내 35분",AP],["11:45","KE2052 서우두 2터미널 출발","",""],["14:45","김포공항 도착","",""]]];
-var K="trip2_v2",cur=0;try{var S=JSON.parse(localStorage.getItem(K));if(S)D=S}catch(e){}
+var D=[[["07:05","김포공항 국제선 도착","탑승수속 마감 08:05",""],["09:05","KE2051 김포 출발","비행 약 2시간 20분 · 비자 붙은 여권 지참",""],["10:25","서우두 공항 2터미널 도착","입국심사·수하물 수령 약 45~55분 예상",AP],["11:20","입국장 집결 · 호텔 출발","차로 약 24분 · 교통 여유 포함 11:50~12:00 도착 예상",AP],["12:00","호텔 체크인","",HOTEL],["12:30","점심 식사","",""],["15:00","호텔 로비 집결 · 출발","차로 약 11분 · 미팅 10~15분 전 도착 기준",HOTEL],["15:30","등봉국제문화전파유한회사 미팅","오경 미팅\n통역: 허정호",FW],["18:00","저녁 식사","",FW]],
+[["08:15","체크아웃 준비 · 로비 집결","짐 정리·체크아웃 후 로비에서 만남",HOTEL],["08:30","호텔 출발","차로 약 19분 · 출근 시간대 교통 여유 반영",HOTEL],["09:05","서우두 공항 2터미널 도착","출발 약 2시간 40분 전 · 탑승수속·출국심사",AP],["11:45","KE2052 서우두 2터미널 출발","",""],["14:45","김포공항 도착","",""]]];
+var K="trip2_v3",cur=0;try{var S=JSON.parse(localStorage.getItem(K));if(S)D=S}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function g(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function gdir(o,d){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d)+"&travelmode=driving"}
