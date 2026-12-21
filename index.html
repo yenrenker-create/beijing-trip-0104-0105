@@ -12,7 +12,7 @@
 .cn{font-size:20px;border:1px dashed #aaa;padding:10px;border-radius:8px;margin:8px 0}iframe{width:100%;height:380px;border:0;border-radius:8px;margin-top:8px}
 .mlist{margin-top:12px;border-top:1px solid #eee;padding-top:4px}.mrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.mrow:last-child{border-bottom:0;padding-bottom:2px}
 .mbadge{width:24px;height:24px;border-radius:50%;background:#0288D1;color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.mbody{flex:1;min-width:0}.mtitle{font-weight:700;font-size:15px;color:#1d2b2b}.maddr{font-size:12px;color:#5a6b6b;margin-top:2px;line-height:1.4}.msched{font-size:12px;color:#1f6f60;margin-top:4px;line-height:1.45}</style></head><body><div class="w"><h1>베이징 출장 1월 4일~5일</h1><div class="sub">시각은 현지 기준 · 베이징은 서울보다 1시간 늦습니다 · 입력한 내용은 이 기기 브라우저에 저장됩니다</div>
+.mbody{flex:1;min-width:0}.mtitle{font-weight:700;font-size:15px;color:#1d2b2b}.maddr{font-size:12px;color:#5a6b6b;margin-top:2px;line-height:1.4}</style></head><body><div class="w"><h1>베이징 출장 1월 4일~5일</h1><div class="sub">시각은 현지 기준 · 베이징은 서울보다 1시간 늦습니다 · 입력한 내용은 이 기기 브라우저에 저장됩니다</div>
 <div class="card"><b>가는 편</b> 1/4(월) KE2051 · 09:05 김포 → 10:25 서우두 2터미널<br><b>오는 편</b> 1/5(화) KE2052 · 11:45 서우두 2터미널 → 14:45 김포<br><b>숙박</b> 누오호텔 베이징 · 1/4~5, 1박</div>
 <div class="nav"><button class="on" onclick="m(0)">일정</button><button onclick="m(1)">지도</button></div>
 <div class="pan on" id="p0"><div class="tabs"><button class="on" onclick="s(0)">1/4 월</button><button onclick="s(1)">1/5 화</button></div>
@@ -20,11 +20,10 @@
 <div class="pan" id="p1"><div class="card"><iframe src="https://www.google.com/maps/d/embed?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F" style="height:400px"></iframe><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="sub">지도 번호(1~3)와 일치하는 장소 목록입니다</span><a class="bt f" target="_blank" href="https://www.google.com/maps/d/viewer?mid=1PPWn1iqINM75ZucO0yyxJ_MHc0rX4-w&ehbc=2E312F">구글 지도에서 크게 보기</a></div><div class="mlist" id="maplist"></div></div></div></div>
 <script>
 var HC="北京诺金酒店 朝阳区将台路甲2号",HOTEL="누오호텔 베이징 (차오양구 장타이루 갑2호) / 北京诺金酒店 朝阳区将台路甲2号",AP="서우두 국제공항 2터미널 / 北京首都国际机场 T2",FW="등봉국제문화전파유한회사 (차오양구 량마차오루 21호, 펑화위안 자동차극장 내 9호 1층) / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层";
-var DAYS=["1/4(월)","1/5(화)"];
 var PINS=[
-  {n:1,name:"베이징공항",addr:AP,q:"40.079937,116.5945285",match:function(r){return /서우두|首都|베이징공항|공항/.test(r[3]||"")}},
-  {n:2,name:"NUO 호텔 베이징",addr:HOTEL,q:"39.9765704,116.4808695",match:function(r){return /누오|诺金|NUO/i.test(r[3]||"")}},
-  {n:3,name:"등봉국제영화사",addr:FW,q:"39.95845,116.48025",match:function(r){return /등봉|亮马桥|枫花园/.test(r[3]||"")}}
+  {n:1,name:"베이징공항",addr:AP,q:"40.079937,116.5945285"},
+  {n:2,name:"NUO 호텔 베이징",addr:HOTEL,q:"39.9765704,116.4808695"},
+  {n:3,name:"등봉국제영화사",addr:FW,q:"39.95845,116.48025"}
 ];
 var D=[[["07:05","김포공항 국제선 도착","탑승수속 마감 08:05",""],["09:05","KE2051 김포 출발","비행 약 2시간 20분 · 비자 붙은 여권 지참",""],["10:25","서우두 공항 2터미널 도착","호텔까지 차로 약 30~50분",AP],["12:00","호텔 체크인","",HOTEL],["12:30","점심 식사","",""],["15:30","등봉국제문화전파유한회사 미팅","오경 미팅\n통역: 허정호",FW],["18:00","저녁 식사","",FW]],
 [["08:30","호텔 체크아웃·공항 출발","호텔→서우두 공항: 차로 약 20~35분 (약 14~18km)\n호텔 공식 안내 20분, 예약 사이트 안내 35분",AP],["11:45","KE2052 서우두 2터미널 출발","",""],["14:45","김포공항 도착","",""]]];
@@ -33,7 +32,7 @@ function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 function g(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function render(){var h="";D[cur].forEach(function(r,i){h+='<div class="row"><input class="t" value="'+esc(r[0])+'" placeholder="시간" oninput="u('+i+',0,this.value)"><div class="main"><input class="ti" value="'+esc(r[1])+'" placeholder="일정 제목" oninput="u('+i+',1,this.value)"><textarea class="memo" rows="2" placeholder="메모" oninput="u('+i+',2,this.value)">'+esc(r[2])+'</textarea><div class="dest" id="dv'+i+'" style="'+(/김포|KE20/.test(r[1])?'display:none':'')+'"><span class="badge" id="bg'+i+'"></span><input class="di" value="'+esc(r[3])+'" placeholder="도착지 입력" oninput="u('+i+',3,this.value)"><a id="mb'+i+'" class="bt f" target="_blank" title="지도" style="'+(r[3]?'':'display:none')+'" onclick="this.href=g(D[cur]['+i+'][3])">지도</a></div></div><button class="x" onclick="del('+i+')">×</button></div>'});
 document.getElementById("rows").innerHTML=h;renum()}
-function renderMap(){var h="";PINS.forEach(function(p){var items=[];D.forEach(function(day,di){day.forEach(function(r){if(p.match(r))items.push(DAYS[di]+(r[0]?" "+r[0]:"")+" "+(r[1]||""))})});h+='<div class="mrow"><span class="mbadge">'+p.n+'</span><div class="mbody"><div class="mtitle">'+esc(p.name)+'</div><div class="maddr">'+esc(p.addr)+'</div>'+(items.length?'<div class="msched">'+items.map(esc).join("<br>")+'</div>':'')+'</div><a class="bt f" target="_blank" href="'+g(p.q)+'" style="flex-shrink:0">지도</a></div>'});var el=document.getElementById("maplist");if(el)el.innerHTML=h}
+function renderMap(){var h="";PINS.forEach(function(p){h+='<div class="mrow"><span class="mbadge">'+p.n+'</span><div class="mbody"><div class="mtitle">'+esc(p.name)+'</div><div class="maddr">'+esc(p.addr)+'</div></div><a class="bt f" target="_blank" href="'+g(p.q)+'" style="flex-shrink:0">지도</a></div>'});var el=document.getElementById("maplist");if(el)el.innerHTML=h}
 function renum(){var n=0;D[cur].forEach(function(r,i){var b=document.getElementById("bg"+i);if(!b)return;if(/김포|KE20/.test(r[1]))b.textContent="";else b.textContent=++n})}
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function u(i,j,v){D[cur][i][j]=v;save();if(j==1){var dv=document.getElementById("dv"+i);if(dv)dv.style.display=/김포|KE20/.test(v)?"none":"";renum()}if(j==3){var b=document.getElementById("mb"+i);if(b)b.style.display=v?"":"none"}}function del(i){D[cur].splice(i,1);save();render()}
