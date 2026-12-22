@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>베이징 출장 1/4~1/5</title><style>*{box-sizing:border-box}body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;background:#eef1f1;color:#1d2b2b}.w{max-width:720px;margin:auto;padding:16px}h1{margin:8px 0 2px}.sub{color:#5a6b6b;font-size:14px}
 .card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}.nav,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.nav button,.tabs button{padding:8px 14px;border:1px solid #ccd;border-radius:20px;background:#fff;font-size:15px}.tabs button{flex:1}.on{background:#1f6f60!important;color:#fff!important}
+.nav button,.tabs button{padding:8px 14px;border:1px solid #ccd;border-radius:20px;background:#fff;font-size:15px}.tabs button{flex:1}button.on{background:#1f6f60!important;color:#fff!important}
 .pan{display:none}.pan.on{display:block}.row{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
 .t{width:64px;border:0;font-weight:700;color:#1f6f60;font-size:15px;background:transparent;padding:0}.main{flex:1;min-width:0}
 .ti{width:100%;border:0;font-weight:700;font-size:16px;padding:0;background:transparent;color:#1d2b2b}
@@ -14,7 +14,7 @@
 .mbadge{width:24px;height:24px;border-radius:50%;background:#0288D1;color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
 .mbody{flex:1;min-width:0}.mtitle{font-weight:700;font-size:15px;color:#1d2b2b}.maddr{font-size:12px;color:#5a6b6b;margin-top:2px;line-height:1.4}
 .leg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#f4f7f7;border-left:3px solid #0288D1;border-bottom:1px solid #eee;font-size:13px;color:#334848}.leg .ltxt{min-width:0}.leg .bt{padding:4px 9px;font-size:12px;flex-shrink:0}</style></head><body><div class="w"><h1>베이징 출장 1월 4일~5일</h1><div class="sub">시각은 현지 기준 · 베이징은 서울보다 1시간 늦습니다 · 입력한 내용은 이 기기 브라우저에 저장됩니다</div>
-<div class="card"><b>가는 편</b> 1/4(월) KE2051 · 09:05 김포 → 10:25 서우두 2터미널<br><b>오는 편</b> 1/5(화) KE2052 · 11:45 서우두 2터미널 → 14:45 김포<br><b>숙박</b> 누오호텔 베이징 · 1/4~5, 1박</div>
+<div class="card"><b>가는 편</b> 1/4(월) KE2051 · 09:05 김포 → 10:25 서우두 2터미널<br><b>오는 편</b> 1/5(화) KE2052 · 11:45 서우두 2터미널 → 14:45 김포<br><b>숙박</b> 누오호텔 베이징 · 1/4~5, 1박<br><b>차량</b> 알파드 / 리샹 · 2대 사용</div>
 <div class="nav"><button class="on" onclick="m(0)">일정</button><button onclick="m(1)">지도</button></div>
 <div class="pan on" id="p0"><div class="tabs"><button class="on" onclick="s(0)">1/4 월</button><button onclick="s(1)">1/5 화</button></div>
 <div class="card"><div id="rows"></div><button class="add" onclick="add()">+ 일정 추가</button><div class="sub" style="margin-top:8px;font-size:12px">차량 이동 시간은 구글 지도 조회 기준이며 실시간 교통 상황에 따라 달라질 수 있습니다</div></div></div>
@@ -24,7 +24,10 @@ var HC="北京诺金酒店 朝阳区将台路甲2号",HOTEL="누오호텔 베이
 var PINS=[
   {n:1,name:"베이징공항",addr:"서우두 국제공항 2터미널 / 北京首都国际机场 T2",q:"40.079937,116.5945285"},
   {n:2,name:"NUO 호텔 베이징",addr:"누오호텔 베이징 / 北京诺金酒店 朝阳区将台路甲2号",q:"39.9765704,116.4808695"},
-  {n:3,name:"등봉국제영화사",addr:"등봉국제문화전파유한회사 / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层",q:"39.95845,116.48025"}
+  {n:3,name:"등봉국제영화사",addr:"등봉국제문화전파유한회사 / 北京市朝阳区亮马桥路21号枫花园汽车电影院内9号一层",q:"39.95845,116.48025"},
+  {n:4,name:"샤오샹푸 왕징점",addr:"후난요리 전문점",q:"40.0127257,116.4648919"},
+  {n:5,name:"Yi Xuan Dumpling",addr:"만두 전문점",q:"39.976798,116.478175"},
+  {n:6,name:"Jia Chinese Restaurant",addr:"광동요리 전문점",q:"39.976956,116.4809796"}
 ];
 var LEGS={
   "AP>HOTEL":{min:"24분",km:"18.1km",label:"공항 → 호텔",o:"40.079937,116.5945285",d:"39.9765704,116.4808695"},
